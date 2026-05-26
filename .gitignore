@@ -1,0 +1,30 @@
+# Python cache and local runtime output
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and local config
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Raw packet captures. Do not publish original traffic captures.
+*.pcap
+*.pcapng
+data/pcap/
+data/normal_pcap/
+data/trojan_pcap/
+
+# Generated prediction cache
+data/features/**/*.csv
+data/features/predict_temp/
+code/output/cache/
+
+# Tooling and OS noise
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db

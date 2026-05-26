@@ -1,0 +1,12 @@
+name: tor-trojan-classification
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pandas
+  - numpy
+  - scikit-learn=1.7.1
+  - joblib
+  - scapy
+  - flask
+  - requests

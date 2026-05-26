@@ -1,0 +1,9 @@
+**/__pycache__/
+**/*.pyc
+code/output/cache/
+data/features/predict_temp/
+**/*.pcap
+**/*.pcapng
+data/pcap/
+data/normal_pcap/
+data/trojan_pcap/

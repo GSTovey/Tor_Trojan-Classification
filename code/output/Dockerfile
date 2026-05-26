@@ -1,0 +1,40 @@
+ARG branch=latest
+FROM cccs/assemblyline-v4-service-base:$branch
+
+# Python path to the service class from your service directory
+ENV SERVICE_PATH output.classification.Classification
+
+# Install apt dependencies
+USER root
+COPY pkglist.txt /tmp/setup/
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get install -y --no-install-recommends \
+    $(grep -vE "^\s*(#|$)" /tmp/setup/pkglist.txt | tr "\n" " ") && \
+    rm -rf /tmp/setup/pkglist.txt /var/lib/apt/lists/*
+
+# Install python dependencies
+USER assemblyline
+COPY requirements.txt requirements.txt
+RUN pip install \
+    --no-cache-dir \
+    --user \
+    --requirement requirements.txt && \
+    rm -rf ~/.cache/pip
+
+# Copy service code
+WORKDIR /opt/al_service
+COPY . .
+
+# Patch version in manifest
+ARG version=1.0.0.dev1
+USER root
+RUN sed -i -e "s/\$SERVICE_TAG/$version/g" service_manifest.yml
+
+# 创建数据目录并设置权限
+RUN mkdir -p /app/classification/data && \
+    chown -R assemblyline:assemblyline /app/classification/data && \
+    chmod 755 /app/classification/data
+
+# Switch to assemblyline user
+USER assemblyline

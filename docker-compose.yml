@@ -1,0 +1,10 @@
+services:
+  awyz-2-trojan:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: awyz-2-trojan:latest
+    container_name: awyz-2-trojan
+    working_dir: /app
+    stdin_open: true
+    tty: true
